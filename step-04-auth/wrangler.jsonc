@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  // Pinned to 2026-08-22 (the newest date supported by the bundled workerd in
+  // @cloudflare/vitest-pool-workers@0.23.0). Still >= 2026-08-04, so Node.js
+  // compatibility is on by default with no nodejs_compat flag.
+  "compatibility_date": "2026-08-22",
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "98e459b609034c72be1607d2276c2883"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "b2f00fa7-50c9-4ba2-ad78-904468bfe755",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
