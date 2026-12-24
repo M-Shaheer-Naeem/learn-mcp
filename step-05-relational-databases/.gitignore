@@ -1,0 +1,6 @@
+# Local build and tooling output
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+worker-configuration.d.ts

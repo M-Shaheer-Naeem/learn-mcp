@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  // Pinned to 2026-08-22 (the newest date supported by the bundled workerd in
+  // @cloudflare/vitest-pool-workers@0.23.0). Still >= 2026-08-04, so Node.js
+  // compatibility is on by default with no nodejs_compat flag.
+  "compatibility_date": "2026-08-22",
+  // D1 is kept strictly for auth data (dedicated database for Step 05 so its
+  // encrypted JWKS matches Step 05's BETTER_AUTH_SECRET).
+  // Business sales data lives in Neon Postgres via the NEON_URL secret.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "9e49da86-7be1-4c41-9150-685d15fcb31b",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
